@@ -23,6 +23,7 @@
         quiet = false;
         async = true;
         formatters_by_ft = {
+          beancount = [ "bean-format" ];
           bib = [ "bibtex-tidy" ];
           c = [ "clang-format" ];
           cabal = [ "cabal_fmt" ];
@@ -46,6 +47,9 @@
           "*" = [ "trim_newlines" "trim_whitespace" ];
         };
         formatters = {
+          bean-format = {
+            command = "${pkgs.beancount}/bin/bean-format";
+          };
           nixpkgs-fmt = {
             command = lib.getExe pkgs.nixpkgs-fmt;
           };

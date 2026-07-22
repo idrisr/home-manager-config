@@ -67,7 +67,7 @@
   ];
 
   plugins.obsidian = {
-    enable = false;
+    enable = true;
     settings = {
       frontmatter.enabled = false;
       legacy_commands = false;
