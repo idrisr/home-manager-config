@@ -8,7 +8,8 @@ let
     map D set first-page-column 1:1
     map E set first-page-column 1:2
   '';
-in {
+in
+{
   config = {
     programs.zathura = {
       enable = true;

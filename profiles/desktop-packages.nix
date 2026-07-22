@@ -22,6 +22,7 @@ let
   common = lib.filter (pkg: pkg != null) (map pick commonNames);
   linuxOnly = with pkgs; [
     signal-desktop
+    kicad
     books
     booksDesktopItem
     brave
@@ -56,7 +57,7 @@ let
     telegram-desktop
     pvm
     rnote
-    zulip
+    # zulip
     # latexindent
   ];
 in

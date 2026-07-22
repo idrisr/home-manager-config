@@ -183,6 +183,21 @@ in
           definedAliases = [ "cpl" ];
         };
 
+
+        "rumble" = {
+          urls = [{
+            template = "https://www.rumble.com/search/all";
+            params = [
+              {
+                name = "q";
+                value = "{searchTerms}";
+              }
+            ];
+          }];
+
+          definedAliases = [ "ru" ];
+        };
+
         "youtube" = {
           urls = [{
             template = "https://www.youtube.com/results";

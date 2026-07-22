@@ -33,11 +33,17 @@ in
             run = ''nvim "$@"'';
             block = true;
           }];
+          zathura = [{
+            run = ''${pkgs.zathura}/bin/zathura "$@"'';
+            orphan = true;
+          }];
         };
 
         open = {
           prepend_rules = [
             { url = "*.srt"; use = "edit"; }
+            { url = "*.djvu"; use = "zathura"; }
+            { url = "*.djv"; use = "zathura"; }
           ];
         };
 
@@ -86,6 +92,7 @@ in
           { on = [ "g" "r" ]; run = "cd ~/roam-export/"; }
           { on = [ "g" "s" ]; run = "cd ~/screenshots/"; }
           { on = [ "g" "f" ]; run = "cd ~/.config/fabric/"; }
+          { on = [ "u" ]; run = "shell 'trash-restore --sort=date \"$PWD\"' --block"; }
         ]
         ++ lib.optionals (pkgs.stdenv.isLinux && pkgs ? sorta) [
           {
