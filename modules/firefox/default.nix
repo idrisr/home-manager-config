@@ -275,9 +275,40 @@ in
       };
 
       search.force = true;
+      handlers = {
+        force = true;
+        mimeTypes = {
+          "application/pdf" = {
+            action = 0;
+            ask = false;
+            extensions = [ "pdf" ];
+          };
+          "image/avif" = {
+            action = 3;
+            extensions = [ "avif" ];
+          };
+          "image/webp" = {
+            action = 3;
+            extensions = [ "webp" ];
+          };
+        };
+        schemes.mailto = {
+          handlers = [
+            { }
+            {
+              name = "Gmail";
+              uriTemplate = "https://mail.google.com/mail/?extsrc=mailto&url=%s";
+            }
+          ];
+        };
+      };
       settings = {
         "dom.security.https_only_mode" = true;
         "browser.download.panel.shown" = true;
+        "browser.download.useDownloadDir" = true;
+        "browser.download.always_ask_before_handling_new_types" = false;
+        "browser.helperApps.neverAsk.saveToDisk" = "application/pdf";
+        "pdfjs.disabled" = true;
         "identity.fxaccounts.enabled" = false;
         "signon.rememberSignons" = false;
         "toolkit.telemetry.enabled" = false;
@@ -313,7 +344,7 @@ in
           addonsForSystem = inputs.firefox-addons.packages.${system} or null;
         in
         if addonsForSystem == null then [ ] else with addonsForSystem; [
-          # ublock-origin
+          ublock-origin
           darkreader
           sponsorblock
           urlqExtension
