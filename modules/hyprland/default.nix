@@ -12,6 +12,7 @@
 
   wayland.windowManager.hyprland = {
     enable = true;
+    configType = "hyprlang";
     systemd.enable = true;
     systemd.enableXdgAutostart = true;
 
@@ -21,6 +22,19 @@
       monitor = [
         ", preferred, auto-up, 2"
       ];
+
+      env = [
+        "XCURSOR_THEME,Bibata-Modern-Classic"
+        "XCURSOR_SIZE,24"
+      ];
+
+      input.touchpad.natural_scroll = true;
+
+      general = {
+        gaps_in = 2;
+        gaps_out = 4;
+        border_size = 4;
+      };
 
       windowrule = [
         "match:class ^(kitty)$, workspace 1"
@@ -93,21 +107,6 @@
     plugins = [
     ];
 
-    extraConfig = ''
-      input {
-        touchpad {
-          natural_scroll = true
-        }
-      }
-
-      general {
-        gaps_in = 2; # inner gaps
-        gaps_out = 4; # outer gaps (to screen edges)
-        border_size = 4
-      }
-      env = XCURSOR_THEME,Bibata-Modern-Classic
-      env = XCURSOR_SIZE,24
-    '';
   };
 
   services.hyprshell = {
