@@ -23,6 +23,7 @@ in
 {
   programs.nixvim = {
     enable = true;
+    enableMan = false;
     imports = [
       ./align.nix
       ./alpha.nix

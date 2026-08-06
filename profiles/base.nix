@@ -28,5 +28,7 @@ in {
     };
 
     programs = { home-manager.enable = true; };
+
+    xdg.userDirs.setSessionVariables = false;
   };
 }
