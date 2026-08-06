@@ -8,7 +8,6 @@ let
     "codex"
     "claude-code"
     "code2prompt"
-    "ffmpeg_8-full"
     "mermaid-cli"
     "nixpkgs-fmt"
     "ocrmypdf"
@@ -21,6 +20,7 @@ let
   pick = name: if builtins.hasAttr name pkgs then pkgs.${name} else null;
   common = lib.filter (pkg: pkg != null) (map pick commonNames);
   linuxOnly = with pkgs; [
+    ffmpeg_8-full
     signal-desktop
     kicad
     books
