@@ -6,6 +6,7 @@
     ../modules/beets
     ../modules/ctags
     ../modules/fabric
+    ../modules/firefox
     ../modules/github
     ../modules/haskeline
     ../modules/kitty
@@ -16,13 +17,14 @@
     ../modules/qutebrowser
     ../modules/vscode
     ../modules/television
+    ../modules/urlq
     ../modules/yazi
     ../modules/yt-dlp
+    ../modules/zathura
     ../modules/zoxide
   ]
   ++ lib.optionals pkgs.stdenv.isLinux [
     ../modules/dunst
-    ../modules/firefox
     ../modules/flameshot
     ../modules/hyprcursor
     ../modules/hyprland
@@ -34,10 +36,8 @@
     ../modules/polybar
     ../modules/qt
     # ../modules/rofi
-    ../modules/urlq
     ../modules/waybar
     ../modules/xdg
-    ../modules/zathura
   ];
 
   config = {
