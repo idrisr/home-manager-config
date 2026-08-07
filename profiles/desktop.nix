@@ -6,7 +6,6 @@
     ../modules/beets
     ../modules/ctags
     ../modules/fabric
-    ../modules/firefox
     ../modules/github
     ../modules/haskeline
     ../modules/kitty
@@ -26,6 +25,7 @@
   ++ lib.optionals pkgs.stdenv.isLinux [
     ../modules/dunst
     ../modules/flameshot
+    ../modules/firefox
     ../modules/hyprcursor
     ../modules/hyprland
     ../modules/hyprpaper
@@ -35,7 +35,6 @@
     ../modules/pipewire
     ../modules/polybar
     ../modules/qt
-    # ../modules/rofi
     ../modules/waybar
     ../modules/xdg
   ];
