@@ -2,10 +2,10 @@
   imports = [
     ./base.nix
     ../modules/alacritty
-    ../modules/anki
     ../modules/beets
     ../modules/ctags
     ../modules/fabric
+    ../modules/firefox
     ../modules/github
     ../modules/haskeline
     ../modules/kitty
@@ -23,9 +23,9 @@
     ../modules/zoxide
   ]
   ++ lib.optionals pkgs.stdenv.isLinux [
+    ../modules/anki
     ../modules/dunst
     ../modules/flameshot
-    ../modules/firefox
     ../modules/hyprcursor
     ../modules/hyprland
     ../modules/hyprpaper
