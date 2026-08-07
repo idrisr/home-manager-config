@@ -1,4 +1,4 @@
-{
+{ homeDirectory }: {
   keymaps = [
     # move to filetype only for zettel
     {
@@ -73,7 +73,7 @@
       legacy_commands = false;
 
       workspaces = [{
-        path = "/home/hippoid/roam-export";
+        path = "${homeDirectory}/roam-export";
         name = "roam";
       }];
 

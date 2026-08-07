@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
   concatFiles = files:
@@ -49,7 +49,7 @@ in
       ./neoscroll.nix
       ./neo-tree.nix
       ./notify.nix
-      ./obsidian.nix
+      (import ./obsidian.nix { inherit (config.home) homeDirectory; })
       ./oil.nix
       ./ollama.nix
       ./opencode.nix
