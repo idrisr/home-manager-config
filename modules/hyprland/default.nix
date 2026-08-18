@@ -28,7 +28,10 @@
         "XCURSOR_SIZE,24"
       ];
 
-      input.touchpad.natural_scroll = true;
+      input.touchpad = {
+        natural_scroll = true;
+        clickfinger_behavior = true;
+      };
 
       general = {
         gaps_in = 2;
@@ -79,7 +82,7 @@
         "$mod, l, resizeactive, 40 0"
         "$mod, h, resizeactive, -40 0"
         "$mod, k, swapnext"
-        "$mod, p, exec, wofi --show drun"
+        "$mod, space, exec, wofi --show drun"
         "$mod shift, n, exec, flameshot gui"
 
         "$mod shift, v, exec, ${lib.getExe pkgs.firefox}"
