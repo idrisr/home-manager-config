@@ -27,6 +27,7 @@ in
         enable = true;
         defaultApplications = {
           "application/pdf" = pdf;
+          "application/x-blender" = [ "blender.desktop" ];
           "text/html" = firefox;
           "image/jpeg" = sxiv;
           "image/png" = sxiv;

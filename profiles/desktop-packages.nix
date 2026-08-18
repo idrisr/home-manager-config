@@ -20,6 +20,7 @@ let
   pick = name: if builtins.hasAttr name pkgs then pkgs.${name} else null;
   common = lib.filter (pkg: pkg != null) (map pick commonNames);
   linuxOnly = with pkgs; [
+    blender
     ffmpeg_8-full
     signal-desktop
     kicad
@@ -31,6 +32,7 @@ let
     obsidian
     gimp
     gradia
+    obs-studio
     inotify-tools
     immich-cli
     # kdePackages.krohnkite
