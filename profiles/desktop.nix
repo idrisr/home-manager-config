@@ -30,6 +30,7 @@
     ../modules/hyprland
     ../modules/hyprpaper
     ../modules/hyprvoice
+    ../modules/niri
     ../modules/obs
     ../modules/opentablet
     ../modules/pipewire
