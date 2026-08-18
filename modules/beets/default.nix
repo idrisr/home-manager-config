@@ -4,19 +4,28 @@
     enable = true;
 
     settings = {
-      replaygain = {
-        backend = "command";
-        command = "mp3gain";
-        auto = true;
-      };
+      directory = "~/music/navidrome/music";
+      library = "~/.config/beets/library.db";
 
       plugins = [
-        "fetchart"
         "embedart"
-        "lyrics"
-        "replaygain"
+        "fetchart"
+        "musicbrainz"
         "scrub"
       ];
+
+      paths = {
+        default = "$albumartist/$album%aunique{}/$track $title";
+        singleton = "Singles/$artist/$title";
+        comp = "Compilations/$album%aunique{}/$track $title";
+      };
+
+      import = {
+        move = true;
+        write = true;
+      };
+
+      fetchart.auto = true;
     };
   };
 }
