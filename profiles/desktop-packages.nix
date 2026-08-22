@@ -21,6 +21,7 @@ let
   common = lib.filter (pkg: pkg != null) (map pick commonNames);
   linuxOnly = with pkgs; [
     blender
+    bluebubbles
     ffmpeg_8-full
     signal-desktop
     kicad

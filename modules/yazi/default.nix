@@ -30,9 +30,10 @@ in
         };
         opener = {
           edit = [{
-            run = ''nvim "$@"'';
+            run = ''nvim "%s"'';
             block = true;
           }];
+
           zathura = [{
             run = ''${pkgs.zathura}/bin/zathura "$@"'';
             orphan = true;
@@ -86,6 +87,7 @@ in
           { on = [ "g" "v" ]; run = "cd ~/videos"; }
           { on = [ "g" "f" ]; run = "cd ~/fun"; }
           { on = [ "g" "b" ]; run = "cd ~/books"; }
+          { on = [ "g" "m" ]; run = "cd ~/music"; }
           { on = [ "g" "w" ]; run = "cd ~/downloads"; }
           { on = [ "g" "t" ]; run = "cd ~/documents/tech-talks/"; }
           { on = [ "g" "p" ]; run = "cd ~/documents/papers/"; }

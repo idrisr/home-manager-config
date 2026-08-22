@@ -12,6 +12,7 @@
         "fetchart"
         "musicbrainz"
         "scrub"
+        "discogs"
       ];
 
       paths = {

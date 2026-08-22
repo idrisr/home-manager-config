@@ -9,7 +9,7 @@
     };
   };
 
-  plugins.web-devicons.enable = true;
+  # plugins.web-devicons.enable = true;
   keymaps = [
     {
       key = "<leader>tj";
