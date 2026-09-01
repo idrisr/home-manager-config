@@ -7,8 +7,8 @@
     ../modules/fabric
     ../modules/firefox
     ../modules/github
+    ../modules/ghostty
     ../modules/haskeline
-    ../modules/kitty
     ../modules/lsd
     ../modules/mpv
     ../modules/opencode

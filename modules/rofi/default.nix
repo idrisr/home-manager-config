@@ -2,7 +2,7 @@
   config = {
     programs.rofi = {
       enable = true;
-      terminal = "${pkgs.kitty}/bin/kitty";
+      terminal = "${pkgs.ghostty}/bin/ghostty";
       location = "center";
       plugins = with pkgs; [ rofi-calc rofi-emoji rofi-power-menu ];
       theme = { "*" = { width = 1512; }; };

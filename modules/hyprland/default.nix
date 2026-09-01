@@ -40,7 +40,7 @@
       };
 
       windowrule = [
-        "match:class ^(kitty)$, workspace 1"
+        "match:class ^(com.mitchellh.ghostty)$, workspace 1"
         "match:class ^(org.pwmt.zathura)$, workspace 2"
         "match:class ^(firefox)$, workspace 3"
         "match:class ^(be.alexandervanhee.gradia)$, workspace 4"
@@ -86,7 +86,7 @@
         "$mod shift, n, exec, flameshot gui"
 
         "$mod shift, v, exec, ${lib.getExe pkgs.firefox}"
-        "$mod shift, k, exec, ${lib.getExe pkgs.kitty}"
+        "$mod shift, k, exec, ${lib.getExe pkgs.ghostty}"
         "$mod, s, exec, ${lib.getExe pkgs.gradia}  --screenshot=INTERACTIVE"
 
         ", XF86AudioLowerVolume, exec, pamixer -d 5"
