@@ -1,6 +1,7 @@
 { config, pkgs, ... }:
 {
   config = {
+    stylix.targets.anki.enable = false;
     programs.anki = {
       addons = [ pkgs.ankiAddons.anki-connect ];
       enable = true;
