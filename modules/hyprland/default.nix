@@ -12,100 +12,14 @@
 
   wayland.windowManager.hyprland = {
     enable = true;
-    configType = "hyprlang";
+    configType = "lua";
     systemd.enable = true;
     systemd.enableXdgAutostart = true;
 
-    settings = {
-      "$mod" = "ALT";
-
-      monitor = [
-        ", preferred, auto-up, 2"
-      ];
-
-      env = [
-        "XCURSOR_THEME,Bibata-Modern-Classic"
-        "XCURSOR_SIZE,24"
-      ];
-
-      input.touchpad = {
-        natural_scroll = true;
-        clickfinger_behavior = true;
-      };
-
-      general = {
-        gaps_in = 2;
-        gaps_out = 4;
-        border_size = 4;
-      };
-
-      windowrule = [
-        "match:class ^(com.mitchellh.ghostty)$, workspace 1"
-        "match:class ^(org.pwmt.zathura)$, workspace 2"
-        "match:class ^(firefox)$, workspace 3"
-        "match:class ^(be.alexandervanhee.gradia)$, workspace 4"
-        "match:class ^(org.keepassxc.keepassxc)$, workspace 4"
-        "match:class ^(signal)$, workspace 4"
-        "match:title ^(GAViewer)$, workspace 4"
-        "match:class ^(org.pulseaudio.pavucontrol)$, workspace 5"
-        "match:class ^(reaper)$, workspace 5"
-        "match:class ^(org.kde.kdenlive)$, workspace 5"
-      ];
-
-      bindm = [
-        # mouse movements
-        "$mod, mouse:272, movewindow"
-        "$mod, mouse:273, resizewindow"
-        "$mod ALT, mouse:272, resizewindow"
-      ];
-
-      decoration = {
-        rounding = 8;
-      };
-
-      misc = {
-        on_focus_under_fullscreen = 1;
-      };
-
-      animations = {
-        enabled = false;
-      };
-
-      bind = [
-        "$mod, q, workspace, 1"
-        "$mod, w, workspace, 2"
-        "$mod, e, workspace, 3"
-        "$mod, r, workspace, 4"
-        "$mod, t, workspace, 5"
-        "$mod, j, cyclenext"
-        "$mod, f, fullscreen, 1"
-        "$mod, l, resizeactive, 40 0"
-        "$mod, h, resizeactive, -40 0"
-        "$mod, k, swapnext"
-        "$mod, space, exec, wofi --show drun"
-        "$mod shift, n, exec, flameshot gui"
-
-        "$mod shift, v, exec, ${lib.getExe pkgs.firefox}"
-        "$mod shift, k, exec, ${lib.getExe pkgs.ghostty}"
-        "$mod, s, exec, ${lib.getExe pkgs.gradia}  --screenshot=INTERACTIVE"
-
-        ", XF86AudioLowerVolume, exec, pamixer -d 5"
-        ", XF86AudioRaiseVolume, exec, pamixer -i 5"
-
-        "$mod shift, 1, movetoworkspace, 1"
-        "$mod shift, 2, movetoworkspace, 2"
-        "$mod shift, 3, movetoworkspace, 3"
-        "$mod shift, 4, movetoworkspace, 4"
-        "$mod shift, 5, movetoworkspace, 5"
-
-        "$mod SHIFT, O, killactive"
-        "$mod SHIFT, d, layoutmsg, dwindle"
-        "$mod SHIFT, m, layoutmsg, master"
-        "$mod SHIFT, f, togglefloating"
-
-        "$mod SHIFT, l, exec, hyprvoice toggle"
-      ];
-    };
+    extraConfig = builtins.replaceStrings
+      [ "@firefox@" "@ghostty@" "@gradia@" ]
+      [ (lib.getExe pkgs.firefox) (lib.getExe pkgs.ghostty) (lib.getExe pkgs.gradia) ]
+      (builtins.readFile ../../hyprland.lua);
 
     plugins = [
     ];
