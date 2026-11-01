@@ -13,15 +13,17 @@ let
     "ocrmypdf"
     "pdftc"
     "pipe-rename"
+    "pvm"
     "sorta"
     "sqls"
     "videoChapter"
+    "mksession"
+    "topdf"
   ];
   pick = name: if builtins.hasAttr name pkgs then pkgs.${name} else null;
   common = lib.filter (pkg: pkg != null) (map pick commonNames);
   linuxOnly = with pkgs; [
     blender
-    bluebubbles
     ffmpeg_8-full
     signal-desktop
     kicad
@@ -40,26 +42,21 @@ let
     kdePackages.kdenlive
     keepassxc
     libreoffice
-    mksession
     minicom
     nerd-fonts.jetbrains-mono
     newcover
     papers
     papersDesktopItem
-    # pvm
-    reaper
     rofi
     # srtcpy
     techtalk
     techtalkDesktopItem
-    transcribe
+    # transcribe
     # topdf
     # vttclean
     wl-clipboard-rs
-    zotero
-    telegram-desktop
-    pvm
-    rnote
+    # zotero
+    # rnote
     # zulip
     # latexindent
   ];

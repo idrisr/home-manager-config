@@ -34,17 +34,16 @@ in
             block = true;
           }];
 
-          zathura = [{
-            run = ''${pkgs.zathura}/bin/zathura "$@"'';
+          mpv = [{
+            run = ''${pkgs.mpv}/bin/mpv "$@"'';
             orphan = true;
           }];
         };
 
         open = {
           prepend_rules = [
+            { url = "*.mkv"; use = "mpv"; }
             { url = "*.srt"; use = "edit"; }
-            { url = "*.djvu"; use = "zathura"; }
-            { url = "*.djv"; use = "zathura"; }
           ];
         };
 
@@ -91,6 +90,7 @@ in
           { on = [ "g" "w" ]; run = "cd ~/downloads"; }
           { on = [ "g" "t" ]; run = "cd ~/documents/tech-talks/"; }
           { on = [ "g" "p" ]; run = "cd ~/documents/papers/"; }
+          { on = [ "g" "l" ]; run = "cd /var/paperless/consume/"; }
           { on = [ "g" "r" ]; run = "cd ~/roam-export/"; }
           { on = [ "g" "s" ]; run = "cd ~/screenshots/"; }
           { on = [ "g" "f" ]; run = "cd ~/.config/fabric/"; }

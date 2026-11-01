@@ -71,6 +71,7 @@
     settings = {
       frontmatter.enabled = false;
       legacy_commands = false;
+      max_file_length = 300;
 
       workspaces = [{
         path = "${homeDirectory}/roam-export";

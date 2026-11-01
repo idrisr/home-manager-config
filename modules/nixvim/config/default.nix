@@ -78,6 +78,7 @@ in
     extraPackages = [ nvimPython ];
     globals.python3_host_prog = "${nvimPython}/bin/python3";
 
+    plugins.cornelis.enable = true;
     extraPlugins =
       with pkgs.vimPlugins; [
         fzf-vim # switch to fzf-lua?

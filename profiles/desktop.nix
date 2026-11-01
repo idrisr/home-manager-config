@@ -7,7 +7,6 @@
     ../modules/fabric
     ../modules/firefox
     ../modules/github
-    ../modules/ghostty
     ../modules/haskeline
     ../modules/lsd
     ../modules/mpv
@@ -19,10 +18,10 @@
     ../modules/urlq
     ../modules/yazi
     ../modules/yt-dlp
-    ../modules/zathura
     ../modules/zoxide
   ]
   ++ lib.optionals pkgs.stdenv.isLinux [
+    ../modules/ghostty
     ../modules/anki
     ../modules/dunst
     ../modules/flameshot
@@ -38,6 +37,7 @@
     ../modules/qt
     ../modules/waybar
     ../modules/xdg
+    ../modules/zathura
   ];
 
   config = {

@@ -60,7 +60,7 @@ in
               filextype *wav,*mp3,*mkv,*webm,*mp4,*mov,*avi,*m4v ${pkgs.mpv}/bin/mpv --force-window %f 2>/dev/null &
               filextype <image/*> {View in sxiv} sxiv -ia %f &
               filextype *.docx,*.ods ${pkgs.libreoffice}/bin/libreoffice %c
-              filextype *.pdf,*.epub ${pkgs.zathura}/bin/zathura %c %i &, apvlv %c, xpdf %c
+              filextype *.pdf,*.epub apvlv %c, xpdf %c
               filextype *.vv ${pkgs.virt-viewer}/bin/remote-viewer %c &
               filextype *.rnote ${pkgs.rnote}/bin/rnote %c &
               fileviewer <video/*> ${vp} video %pw %ph %px %py %c %N %pc ${vp} clear
