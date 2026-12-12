@@ -1,3 +1,4 @@
+{ config, pkgs, lib, ... }:
 let
   extraConfig = ''
     set synctex true
@@ -11,8 +12,25 @@ let
 in
 {
   config = {
+    home.file."Applications/Zathura.app" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+      source = "${import ./app.nix {
+        inherit pkgs;
+        package = config.programs.zathura.package;
+      }}/Applications/Zathura.app";
+    };
+
     programs.zathura = {
       enable = true;
+      package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
+        (pkgs.zathuraPkgs.overrideScope (final: prev: {
+          zathura_core = prev.zathura_core.overrideAttrs (old: {
+            mesonFlags = (old.mesonFlags or [ ]) ++ [
+              "-Dtests-x11=disabled"
+              "-Dtests-wayland=disabled"
+            ];
+          });
+        })).zathuraWrapper
+      );
       extraConfig = extraConfig;
     };
   };
